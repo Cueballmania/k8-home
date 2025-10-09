@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: authentik
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+spec:
+  project: default
+  sources:
+  - repoURL: https://charts.goauthentik.io/
+    targetRevision: "2025.8.3"
+    chart: authentik
+    helm:
+      valueFiles:
+      -  $values/charts/authentik/values.yaml
+  - repoURL: 'https://forgejo.abelnhome.com/babeln/k8-home.git'
+    targetRevision: HEAD
+    ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: authentik
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+

@@ -1,0 +1,6 @@
+nfs:
+  server: "192.168.1.69"
+  path: "/volume2/6tb"
+
+storageClass:
+  name: "nfs-nas"

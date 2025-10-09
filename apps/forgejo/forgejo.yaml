@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: forgejo
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+spec:
+  project: default
+  sources:
+  - repoURL: oci://code.forgejo.org/forgejo-helm/forgejo
+    targetRevision: "14.0.2"
+    chart: forgejo
+    helm:
+      valueFiles:
+      -  $values/charts/forgejo/values.yaml
+  - repoURL: 'https://forgejo.abelnhome.com/babeln/k8-home.git'
+    targetRevision: HEAD
+    ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: forgejo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

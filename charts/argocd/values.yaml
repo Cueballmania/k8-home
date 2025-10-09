@@ -1,0 +1,40 @@
+# values.yaml for Argo CD
+
+configs:
+  rbac:
+    policy.csv: |
+      g, ArgoCD Admins, role:admin
+      g, ArgoCD Viewers, role:readonly
+
+  cm:
+    url: https://argocd.abelnhome.com
+    dex.config: |
+      connectors:
+        - type: oidc
+          id: authentik
+          name: authentik
+          config:
+            issuer: https://authentik.abelnhome.com/application/o/argocd/
+            clientID: $argocd-oidc-credentials-secret:oidc.authentik.clientID
+            clientSecret: $argocd-oidc-credentials-secret:oidc.authentik.clientSecret
+            insecureEnableGroups: true
+            rootCAs:
+              - /etc/ssl/certs/vault-ca.crt
+            scopes:
+              - openid
+              - profile
+              - email
+           # insecureSkipVerify: true
+
+dex:
+  volumes:
+    - name: vault-ca
+      secret:
+        secretName: argocd-tls-secret
+
+  volumeMounts:
+    - name: vault-ca
+      mountPath: /etc/ssl/certs/vault-ca.crt
+      subPath: ca.crt
+      readOnly: true
+

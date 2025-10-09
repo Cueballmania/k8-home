@@ -1,0 +1,22 @@
+server:
+  # This block enables the single-pod, non-HA mode.
+  standalone:
+    enabled: true
+
+    config: |
+      ui = true
+  
+      storage "file" {
+        path = "/vault/data"
+      }
+  
+      listener "tcp" {
+        tls_disable = "true"
+        address = "[::]:8200"
+        cluster_address = "[::]:8201"
+      }
+
+  dataStorage:
+    enabled: true
+    size: "20Gi"
+    storageClass: "nfs-nas"

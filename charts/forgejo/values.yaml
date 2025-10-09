@@ -1,0 +1,53 @@
+postgresql:
+  enabled: false
+postgresql-ha:
+  enabled: false
+redis-cluster:
+  enabled: false
+
+gitea:
+  additionalConfigFromEnvs:
+    - name: FORGEJO__DATABASE__USER
+      valueFrom: 
+        secretKeyRef:
+          name: forgejo-db-credentials-secret
+          key: username
+    - name: FORGEJO__DATABASE__PASSWD
+      valueFrom: 
+        secretKeyRef:
+          name: forgejo-db-credentials-secret
+          key: password
+  config:
+    server:
+      ROOT_URL: 'https://forgejo.abelnhome.com'
+    database:
+      DB_TYPE: postgres
+      HOST: forgejo-pg-rw.forgejo.svc.cluster.local
+      NAME: forgejo
+
+service:
+  ssh:
+    type: LoadBalancer
+    port: 22
+    loadBalancerIP: 192.168.1.160
+
+persistence:
+  enabled: true
+  storageClass: "nfs-nas"
+  size: 20Gi
+
+extraVolumes:
+  - name: ingress-ca-cert
+    secret:
+      secretName: forgejo-tls-secret
+
+extraContainerVolumeMounts:
+  - name: ingress-ca-cert
+    mountPath: /etc/ssl/certs/custom-ca.crt
+    subPath: ca.crt
+    readOnly: true
+
+deployment:
+  env:
+    - name: SSL_CERT_FILE
+      value: /etc/ssl/certs/custom-ca.crt

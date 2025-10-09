@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  # This is the master application that manages all other applications
+  name: app-of-apps
+  # This application object must be created in the argocd namespace
+  namespace: argocd
+  # Add a finalizer to prevent accidental deletion of the entire app stack
+  finalizers:
+    - argocd.argoproj.io/resources-finalizer
+spec:
+  project: default
+  source:
+    # IMPORTANT: Replace this with the actual URL of your GitOps repository
+    repoURL: https://forgejo.abelnhome.com/babeln/k8-home.git
+    # The branch to track for changes
+    targetRevision: HEAD
+    # The path where your application manifests are stored
+    path: apps
+    # This tells Argo CD to look for YAML files in subdirectories
+    directory:
+      recurse: true
+  destination:
+    # Deploy to the same cluster where Argo CD is running
+    server: https://kubernetes.default.svc
+    # The Application resources themselves will be created in the 'argocd' namespace
+    namespace: argocd
+  syncPolicy:
+    automated:
+      # Automatically delete applications that are removed from the Git repository
+      prune: true
+      # Automatically sync the root app if it ever drifts from the Git state
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

@@ -1,0 +1,39 @@
+# Disable the bundled PostgreSQL
+postgresql:
+  enabled: false
+
+global:
+  env:
+    - name: AUTHENTIK_SECRET_KEY
+      valueFrom:
+        secretKeyRef:
+          name: authentik-credentials-secret
+          key: secret_key
+    - name: AUTHENTIK_POSTGRESQL__USER
+      valueFrom:
+        secretKeyRef:
+          name: authentik-db-credentials-secret
+          key: username
+    - name: AUTHENTIK_POSTGRESQL__PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: authentik-db-credentials-secret
+          key: password
+server:
+  ingress:
+    enabled: false
+    ingressClassName: nginx
+    hosts:
+        - authentik.abelnhome.com
+
+authentik:
+  error_reporting:
+    enabled: false
+  postgresql:
+    host: "authentik-pg-rw.authentik.svc.cluster.local"
+    name: authentik
+    port: "5432"
+    #user: authentik
+
+redis:
+  enabled: true

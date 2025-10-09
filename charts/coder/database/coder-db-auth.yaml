@@ -1,0 +1,26 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: coder-db-credentials
+  namespace: coder 
+  labels:
+    app.kubernetes.io/part-of: coder
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: vault-backend
+  
+  target:
+    name: coder-db-credentials-secret
+    template:
+      type: kubernetes.io/basic-auth
+
+  data:
+  - secretKey: username 
+    remoteRef:
+      key: secrets/data/coder/db-credentials 
+      property: user             
+  - secretKey: password
+    remoteRef:
+      key: secrets/data/coder/db-credentials
+      property: password
