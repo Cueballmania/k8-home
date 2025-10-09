@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://forgejo.abelnhome.com/babeln/k8-home.git' 
+    repoURL: 'http://192.168.1.69:3333/babeln/k8-home.git' 
     path: ingress/authentik
     targetRevision: HEAD
   destination:
