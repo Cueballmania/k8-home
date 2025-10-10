@@ -1,0 +1,19 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: harbor-pg
+  namespace: harbor
+spec:
+  instances: 1 
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.6
+
+  bootstrap:
+    initdb:
+      database: harbor
+      owner: harbor
+      secret:
+        name: harbor-db-credentials-secret
+
+  storage:
+    size: 100Gi
+    storageClass: "nfs-nas"
