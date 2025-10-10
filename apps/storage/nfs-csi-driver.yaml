@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  # The name of this application in Argo CD
+  name: nfs-csi-driver
+  # Deploy the Application object to the argocd namespace
+  namespace: argocd
+spec:
+  project: default
+  source:
+    # The Helm repository where the chart is located
+    repoURL: https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/
+    # The name of the chart to deploy
+    chart: nfs-subdir-external-provisioner
+    # Pin the chart to a specific version for stability
+    targetRevision: 4.0.18
+    helm:
+      # Reference the values file you created
+      values: |
+        storageClass:
+          name: "nfs-nas"
+        nfs:
+          server: "192.168.1.69"
+          path: "/volume2/6tb"
+  destination:
+    # Target the same cluster where Argo CD is running
+    server: https://kubernetes.default.svc
+    # The namespace to install the NFS provisioner into.
+    # It's good practice to use a dedicated namespace.
+    namespace: nfs-provisioner
+  syncPolicy:
+    automated:
+      # Automatically delete resources that are no longer in the Git repository
+      prune: true
+      # Automatically sync the application when it's out of sync
+      selfHeal: true
+    syncOptions:
+      # This will create the namespace if it doesn't exist
+      - CreateNamespace=true
