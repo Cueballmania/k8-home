@@ -47,9 +47,9 @@ spec:
   issuerRef:
     name: vault-issuer 
     kind: Issuer
-  commonName: core.harbor.abelnhome.com
+  commonName: harbor.abelnhome.com
   dnsNames:
-  - core.harbor.abelnhome.com
+  - harbor.abelnhome.com
 
 ---
 # 5. Nginx Ingress Resource
@@ -64,16 +64,16 @@ spec:
   ingressClassName: nginx 
   tls:
   - hosts:
-    - core.harbor.abelnhome.com
+    - harbor.abelnhome.com
     secretName: harbor-tls-secret 
   rules:
-  - host: core.harbor.abelnhome.com
+  - host: harbor.abelnhome.com
     http:
       paths:
       - path: /
         pathType: Prefix
         backend:
           service:
-            name: harbor-core
+            name: harbor
             port:
               number: 80   

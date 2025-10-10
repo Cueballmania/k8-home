@@ -3,7 +3,7 @@ expose:
   tls:
     enabled: false
 
-externalURL: https://core.harbor.abelnhome.com
+externalURL: https://harbor.abelnhome.com
 
 persistence:
   enabled: true
