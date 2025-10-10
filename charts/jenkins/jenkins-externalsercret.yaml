@@ -1,0 +1,24 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: jenkins-credentials
+  namespace: jenkins 
+  labels:
+    app.kubernetes.io/part-of: jenkins
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: vault-backend
+  
+  target:
+    name: jenkins-credentials-secret
+  
+  data:
+  - secretKey: jenkins-admin-user 
+    remoteRef:
+      key: secrets/data/jenkins/admin_config 
+      property: username                      
+  - secretKey: jenkins-admin-password
+    remoteRef:
+      key: secrets/data/jenkins/admin_config
+      property: password
