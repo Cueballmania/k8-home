@@ -5,6 +5,7 @@ configs:
     policy.csv: |
       g, ArgoCD Admins, role:admin
       g, ArgoCD Viewers, role:readonly
+      g, ArgoCD Readers, role:readonly
 
   cm:
     url: https://argocd.abelnhome.com
