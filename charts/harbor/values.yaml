@@ -1,0 +1,24 @@
+expose:
+  type: clusterIP
+  tls:
+    enabled: false
+
+externalURL: https://core.harbor.abelnhome.com
+
+persistence:
+  enabled: true
+  persistentVolumeClaim:
+    registry:
+      storageClass: "nfs-nas"
+      size: 10Gi
+
+existingSecretSecretKey: "harbor-encryption-secret"
+
+database:
+  type: external
+  external:
+    host: "harbor-pg-rw.harbor.svc.cluster.local"
+    port: "5432"
+    username: "harbor"
+    coreDatabase: "harbor"
+    existingSecret: "harbor-db-credentials-secret"
