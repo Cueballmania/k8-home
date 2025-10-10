@@ -4,7 +4,6 @@ expose:
     enabled: false
 
 externalURL: https://harbor.abelnhome.com
-hostname: harbor.abelnhome.com
 
 persistence:
   enabled: true
