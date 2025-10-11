@@ -14,6 +14,9 @@ spec:
     helm:
       valueFiles:
       -  $values/charts/kube-prometheus-stack/values.yaml
+      parameters:
+      - name: crds.enabled
+        value: "false"
   - repoURL: 'http://192.168.1.69:3333/babeln/k8-home.git'
     targetRevision: HEAD
     ref: values
