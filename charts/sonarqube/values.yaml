@@ -1,0 +1,13 @@
+persistance:
+  storageClass: "nfs-nas"
+  storage: 10Gi
+
+jdbcOverwrite:
+  enabled: true
+  jdbcUrl: "jdbc:postgresql://harbor-pg-rw.harbor.svc.cluster.local/sonarqube"
+  jdbcUsername: "sonarqube"
+  jdbcSecretName: "sonarqube-db-credentials-secret"
+  jdbcSecretPasswordKey: "password"
+
+postgresql:
+  enabled: false
