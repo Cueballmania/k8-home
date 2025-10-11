@@ -1,18 +1,18 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: coder-pg
-  namespace: coder
+  name: sonarqube-pg
+  namespace: sonarqube
 spec:
   instances: 1 
   imageName: ghcr.io/cloudnative-pg/postgresql:17.6
 
   bootstrap:
     initdb:
-      database: coder
-      owner: coder
+      database: sonarqube
+      owner: sonarqube
       secret:
-        name: coder-db-credentials-secret
+        name: sonarqube-db-credentials-secret
 
   storage:
     size: 10Gi
