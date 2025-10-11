@@ -1,3 +1,6 @@
+community:
+  enabled: true
+
 persistance:
   storageClass: "nfs-nas"
   storage: 10Gi
