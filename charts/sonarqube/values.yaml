@@ -10,7 +10,7 @@ monitoringPasscodeSecretKey: "monitoringPasscode"
 
 jdbcOverwrite:
   enabled: true
-  jdbcUrl: "jdbc:postgresql://harbor-pg-rw.harbor.svc.cluster.local/sonarqube"
+  jdbcUrl: "jdbc:postgresql://sonarqube-pg-rw.sonarqube.svc.cluster.local/sonarqube"
   jdbcUsername: "sonarqube"
   jdbcSecretName: "sonarqube-db-credentials-secret"
   jdbcSecretPasswordKey: "password"
