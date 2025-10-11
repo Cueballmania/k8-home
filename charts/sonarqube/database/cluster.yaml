@@ -1,0 +1,19 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: coder-pg
+  namespace: coder
+spec:
+  instances: 1 
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.6
+
+  bootstrap:
+    initdb:
+      database: coder
+      owner: coder
+      secret:
+        name: coder-db-credentials-secret
+
+  storage:
+    size: 10Gi
+    storageClass: "nfs-nas"
