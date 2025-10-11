@@ -1,0 +1,49 @@
+global:
+  rbac:
+    create: true
+
+prometheus:
+  prometheusSpec:
+    replicas: 2
+    retention: "15d"
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: "nfs-nas"
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 50Gi
+    resources:
+      requests:
+        memory: 2Gi
+        cpu: 1
+      limits:
+        memory: 4Gi
+        cpu: 2
+
+alertmanager:
+  alertmanagerSpec:
+    replicas: 1
+    storage:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: "nfs-nas"
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
+
+grafana:
+  enabled: true
+  admin:
+    existingSecret: "grafana-credentials-secret"
+    userKey: "username"
+    passwordKey: "password"
+  persistence:
+    enabled: true
+    storageClassName: "nfs-nas"
+    size: 10Gi
+  sidecar:
+    dashboards:
+      enabled: true
