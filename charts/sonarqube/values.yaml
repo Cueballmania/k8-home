@@ -2,6 +2,9 @@ persistance:
   storageClass: "nfs-nas"
   storage: 10Gi
 
+monitoringPasscodeSecretName: "sonarqube-monitoring-secret"
+monitoringPasscodeSecretKey: "monitoringPasscode"
+
 jdbcOverwrite:
   enabled: true
   jdbcUrl: "jdbc:postgresql://harbor-pg-rw.harbor.svc.cluster.local/sonarqube"
