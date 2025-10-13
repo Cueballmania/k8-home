@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: grafana-ingress
+  name: monitoring-ingress
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     repoURL: 'http://192.168.1.69:3333/babeln/k8-home.git' 
-    path: ingress/grafana/ 
+    path: ingress/monitoring/ 
     targetRevision: HEAD
   destination:
     server: 'https://kubernetes.default.svc'
