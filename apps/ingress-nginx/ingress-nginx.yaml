@@ -11,31 +11,6 @@ spec:
     repoURL: 'https://kubernetes.github.io/ingress-nginx'
     targetRevision: 4.13.2 
     chart: ingress-nginx
-    helm:
-      values: |-
-        controller:
-          config:
-            use-forwarded-headers: "true"
-            compute-full-forwarded-for: "true"
-          hostNetwork: false
-          # ✅ Add the sidecar here, directly in the values
-          extraContainers:
-            - name: tailscale
-              image: tailscale/tailscale:latest
-              env:
-                - name: TS_AUTHKEY
-                  valueFrom:
-                    secretKeyRef:
-                      name: tailscale-auth-secret
-                      key: TS_AUTHKEY
-                - name: TS_HOSTNAME
-                  value: "k8s-ingress"
-                - name: TS_ACCEPT_DNS
-                  value: "false"
-              securityContext:
-                privileged: true
-                capabilities:
-                  add: ["NET_ADMIN"]
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: ingress-nginx
