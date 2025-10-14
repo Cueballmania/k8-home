@@ -8,4 +8,4 @@ env:
 persistance:
   config:
     enabled: true
-    existingClaim: "nfs-media"
+    existingClaim: "media-pvc"
