@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nfs-media-pv
+spec:
+  capacity:
+    storage: 10Ti # Adjust to your NAS capacity
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteMany # Allows multiple pods to read/write
+  persistentVolumeReclaimPolicy: Retain # Or Recycle/Delete
+  storageClassName: "" # Important for manual binding
+  nfs:
+    # Replace with your Synology NAS IP and path
+    path: /volume1/kubernetes/media 
+    server: 192.168.1.69
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nfs-media-pvc
+  namespace: media # Create this in your new namespace
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "" # Match the PV
+  resources:
+    requests:
+      storage: 10Ti # Must be <= the PV capacity
+  volumeName: nfs-media-pv # Explicitly binds to your PV
