@@ -22,7 +22,7 @@ config:
     rate_period: "60s"
 
 # Add this section to inject the JWT secret directly
-Env:
+env:
   - name: "DT_JWT_SECRET" # The exact name from the error log
     valueFrom:
       secretKeyRef:
