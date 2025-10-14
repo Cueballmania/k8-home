@@ -62,10 +62,10 @@ metadata:
     nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
 spec:
   ingressClassName: nginx 
-#  tls:
-#  - hosts:
-#    - donetick.abelnhome.com
-#    secretName: donetick-tls-secret 
+  tls:
+  - hosts:
+    - donetick.abelnhome.com
+    secretName: donetick-tls-secret 
   rules:
   - host: donetick.abelnhome.com
     http:
