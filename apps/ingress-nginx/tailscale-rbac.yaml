@@ -1,0 +1,30 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tailscale-sidecar
+  namespace: ingress-nginx
+rules:
+- apiGroups: [""]
+  # The permission the container is crashing for
+  resources: ["secrets"]
+  # You can lock this down to the specific secret name for better security
+  resourceNames: ["tailscale-state-ingress-nginx-controller"]
+  verbs: ["create", "get", "update", "patch"]
+- apiGroups: [""]
+  # This permission is suggested by the logs for better diagnostics
+  resources: ["events"]
+  verbs: ["create", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tailscale-sidecar
+  namespace: ingress-nginx
+subjects:
+- kind: ServiceAccount
+  name: ingress-nginx # The ServiceAccount used by the ingress-nginx deployment
+  namespace: ingress-nginx
+roleRef:
+  kind: Role
+  name: tailscale-sidecar
+  apiGroup: rbac.authorization.k8s.io
