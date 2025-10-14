@@ -13,15 +13,19 @@ spec:
     chart: ingress-nginx
     helm:
       values: |-
-        # Your existing ingress-nginx values here
         controller:
-          # ... your other controller values
-          # Ensure hostNetwork is false
-          hostNetwork: false
-          # Add extra args if needed for proxy protocol
-          extraArgs:
-            enable-real-ip: "true"
+          # ADD THIS BLOCK to configure the ConfigMap
+          config:
             use-forwarded-headers: "true"
+            compute-full-forwarded-for: "true"
+          
+          # REMOVE this block entirely
+          # extraArgs:
+          #   enable-real-ip: "true"
+          #   use-forwarded-headers: "true"
+
+          # Your other controller values...
+          hostNetwork: false
 
   # Add this ignore block for the patch to work smoothly
   ignoreDifferences:
