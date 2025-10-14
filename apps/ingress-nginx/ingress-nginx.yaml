@@ -11,6 +11,25 @@ spec:
     repoURL: 'https://kubernetes.github.io/ingress-nginx'
     targetRevision: 4.13.2 
     chart: ingress-nginx
+    helm:
+      values: |-
+        # Your existing ingress-nginx values here
+        controller:
+          # ... your other controller values
+          # Ensure hostNetwork is false
+          hostNetwork: false
+          # Add extra args if needed for proxy protocol
+          extraArgs:
+            enable-real-ip: "true"
+            use-forwarded-headers: "true"
+
+  # Add this ignore block for the patch to work smoothly
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - /spec/template/spec/containers
+
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: ingress-nginx
@@ -20,3 +39,32 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+patches:
+- patch: |-
+    - op: add
+      path: /spec/template/spec/containers/-
+      value:
+        name: tailscale
+        image: tailscale/tailscale:latest # Use a specific version tag in production
+        env:
+        - name: TS_AUTHKEY
+          valueFrom:
+            secretKeyRef:
+              name: tailscale-auth-secret
+              key: TS_AUTHKEY
+        # You can customize the advertised hostname here
+        - name: TS_HOSTNAME
+          value: "k8s-ingress"
+        # Accept Tailscale DNS settings but don't override the pod's /etc/resolv.conf
+        - name: TS_ACCEPT_DNS
+          value: "false"
+        securityContext:
+          privileged: true
+          capabilities:
+            add: ["NET_ADMIN"]
+  target:
+    group: apps
+    version: v1
+    kind: Deployment
+    name: ingress-nginx-controller # The name of your deployment
+    namespace: ingress-nginx
