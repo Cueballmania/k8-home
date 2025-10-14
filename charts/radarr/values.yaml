@@ -5,4 +5,4 @@ image:
 persistence:
   config:
     enabled: true
-    existingClaim: "nfs-media-pvc
+    existingClaim: "nfs-media"

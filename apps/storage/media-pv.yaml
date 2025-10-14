@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  # A descriptive name for your PV
+  name: nfs-media-pv
+spec:
+  # The total capacity of the share. Kubernetes uses this for scheduling.
+  capacity:
+    storage: 5Ti # Adjust this size to match your share's capacity
+  # 'ReadWriteMany' allows multiple pods to read from and write to the volume.
+  accessModes:
+    - ReadWriteMany
+  # 'Retain' ensures that if you delete the PVC, the data on your NFS share is not deleted.
+  persistentVolumeReclaimPolicy: Retain
+  # This makes the binding specific. It's not a dynamic StorageClass.
+  storageClassName: nfs-media
+  # NFS configuration
+  nfs:
+    # The path to your specific media share
+    path: "/volume1/kubernetes"
+    # The IP address of your NFS server
+    server: "192.168.1.69"
+    # Set to false as the PV is managed by you, not the provisioner
+    readOnly: false

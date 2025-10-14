@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  # A name for your claim
+  name: media-pvc
+  # The namespace where your media applications will run
+  namespace: media # <-- IMPORTANT: Change this to your media apps' namespace
+spec:
+  # This must match the storageClassName in your PV to bind them together.
+  storageClassName: nfs-media
+  # This must match one of the accessModes in the PV.
+  accessModes:
+    - ReadWriteMany
+  # The amount of storage to request. This must be less than or equal to the PV's capacity.
+  resources:
+    requests:
+      storage: 5Ti # Adjust to match the PV size
