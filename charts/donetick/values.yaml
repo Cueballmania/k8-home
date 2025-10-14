@@ -11,13 +11,6 @@ config:
       userKey: "username"
       passwordKey: "password"
 
-  # Use existing secret for JWT
-  jwt:
-    existingSecret: "donetick-config-secret"
-    secretKey: jwt
-    session_time: "168h"
-    max_refresh: "168h"
-
   # Production server settings
   server:
     cors_allow_origins:
@@ -25,3 +18,10 @@ config:
     rate_limit: 100
     rate_period: "60s"
 
+# Add this section to inject the JWT secret directly
+extraEnv:
+  - name: "DT_JWT_SECRET" # The exact name from the error log
+    valueFrom:
+      secretKeyRef:
+        name: "donetick-config-secret" # Your secret's name
+        key: "jwt" # The key within the secret
