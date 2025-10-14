@@ -2,4 +2,7 @@ image:
   repository: "lscr.io/linuxserver/sabnzbd"
   tag: "v4.5.3-LS233"
 
-persistence:                                                                                                  config:                                                                                                       enabeld: true                                                                                               existingClaim: "nfs-media-pv"
+persistance:
+  config:
+    enabled: true
+    existingClaim: "nfs-media-pv"

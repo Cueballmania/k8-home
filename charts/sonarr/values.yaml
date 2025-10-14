@@ -4,5 +4,5 @@ image:
 
 persistence:
   config:
-    enabeld: true
+    enabled: true
     existingClaim: "nfs-media-pv"
