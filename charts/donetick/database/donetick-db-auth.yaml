@@ -1,0 +1,26 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: donetick-db-credentials
+  namespace: donetick 
+  labels:
+    app.kubernetes.io/part-of: donetick
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: vault-backend
+  
+  target:
+    name: donetick-db-credentials-secret
+    template:
+      type: kubernetes.io/basic-auth
+
+  data:
+  - secretKey: username 
+    remoteRef:
+      key: secrets/data/donetick/db-credentials 
+      property: user             
+  - secretKey: password
+    remoteRef:
+      key: secrets/data/donetick/db-credentials
+      property: password

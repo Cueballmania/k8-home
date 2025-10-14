@@ -1,0 +1,19 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: donetick-pg
+  namespace: donetick
+spec:
+  instances: 1 
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.6
+
+  bootstrap:
+    initdb:
+      database: donetick
+      owner: donetick
+      secret:
+        name: donetick-db-credentials-secret
+
+  storage:
+    size: 5Gi
+    storageClass: "nfs-nas"
