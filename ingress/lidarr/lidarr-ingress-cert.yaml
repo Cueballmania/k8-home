@@ -76,4 +76,4 @@ spec:
           service:
             name: lidarr
             port:
-              number: 8989   
+              number: 8686
