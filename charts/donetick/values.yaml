@@ -21,7 +21,3 @@ config:
       - "capacitor://localhost"
     rate_limit: 100
     rate_period: "60s"
-
-jwt:
-  existingSecret: "donetick-config-secret"
-  secretKey: "jwt"
