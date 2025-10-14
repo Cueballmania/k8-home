@@ -204,7 +204,7 @@ spec:
             port:
               number: 9696 
 ---
-4. Certificate Request
+#4. Certificate Request
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
