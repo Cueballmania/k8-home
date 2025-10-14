@@ -1,6 +1,6 @@
 image:
   repository: "lscr.io/linuxserver/sabnzbd"
-  tag: "v4.5.3-LS233"
+  tag: "4.5.3-ls233"
 
 persistance:
   config:
