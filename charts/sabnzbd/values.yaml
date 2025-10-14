@@ -2,6 +2,9 @@ image:
   repository: "lscr.io/linuxserver/sabnzbd"
   tag: "4.5.3-ls233"
 
+env:
+  HOST_WHITELIST_ENTRIES: "https://sabnzbd.abelnhome.com"
+
 persistance:
   config:
     enabled: true
