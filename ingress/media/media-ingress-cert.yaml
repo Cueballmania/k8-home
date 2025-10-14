@@ -202,4 +202,46 @@ spec:
           service:
             name: prowlarr
             port:
-              number: 9696
+              number: 9696 
+---
+4. Certificate Request
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: sabnzbd-tls
+  namespace: media
+spec:
+  secretName: sabnzbd-tls-secret
+  issuerRef:
+    name: vault-issuer
+    kind: Issuer
+  commonName: sabnzbd.abelnhome.com
+  dnsNames:
+  - sabnzbd.abelnhome.com
+
+---
+# 5. Nginx Ingress Resource
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sabnzbd-ingress
+  namespace: media
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - sabnzbd.abelnhome.com
+    secretName: sabnzbd-tls-secret
+  rules:
+  - host: sabnzbd.abelnhome.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: sabnzbd
+            port:
+              number: 8080
