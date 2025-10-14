@@ -22,25 +22,6 @@ config:
     rate_limit: 100
     rate_period: "60s"
 
-  oauth2:
+  jwt:
     existingSecret: "donetick-config-secret"
-    clientIdKey: "clientID"
-    clientSecretKey: "client_secret"
-    insecure_skip_verify: true
-    auth_url: "https://authentik.abelnhome.com/application/o/authorize/"
-    token_url: "https://authentik.abelnhome.com/application/o/token/"
-    user_info_url: "https://authentik.abelnhome.com/application/o/userinfo/"
-    redirect_url: "https://donetick.abelnhome.com/auth/oauth2"
-    name: "authentik"
-    scopes:
-      - "openid"
-      - "profile"
-      - "email"
-
-# Add this section to inject the JWT secret directly
-env:
-  - name: "DT_JWT_SECRET" # The exact name from the error log
-    valueFrom:
-      secretKeyRef:
-        name: "donetick-config-secret" # Your secret's name
-        key: "jwt" # The key within the secret
+    secretKey: "jwt"
