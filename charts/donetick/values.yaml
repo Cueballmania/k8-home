@@ -23,6 +23,5 @@ config:
     rate_period: "60s"
 
   jwt:
-    secrets:
-      existingSecret: "donetick-config-secret"
-      secretKey: "jwt"
+    existingSecret: "donetick-config-secret"
+    secretKey: "jwt"
