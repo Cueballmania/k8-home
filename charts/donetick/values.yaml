@@ -14,7 +14,7 @@ config:
   # Use existing secret for JWT
   jwt:
     existingSecret: "donetick-config-secret"
-    secretKey: "jwt"
+    secretKey: jwt
     session_time: "168h"
     max_refresh: "168h"
 
