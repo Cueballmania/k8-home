@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: sonarr-ingress
+  name: media-ingress
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     repoURL: 'http://192.168.1.69:3333/babeln/k8-home.git'
-    path: ingress/sonarr
+    path: ingress/media
     targetRevision: HEAD
   destination:
     server: 'https://kubernetes.default.svc'
