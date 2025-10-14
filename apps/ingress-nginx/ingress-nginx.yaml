@@ -14,26 +14,28 @@ spec:
     helm:
       values: |-
         controller:
-          # ADD THIS BLOCK to configure the ConfigMap
           config:
             use-forwarded-headers: "true"
             compute-full-forwarded-for: "true"
-          
-          # REMOVE this block entirely
-          # extraArgs:
-          #   enable-real-ip: "true"
-          #   use-forwarded-headers: "true"
-
-          # Your other controller values...
           hostNetwork: false
-
-  # Add this ignore block for the patch to work smoothly
-  ignoreDifferences:
-  - group: apps
-    kind: Deployment
-    jsonPointers:
-    - /spec/template/spec/containers
-
+          # ✅ Add the sidecar here, directly in the values
+          extraContainers:
+            - name: tailscale
+              image: tailscale/tailscale:latest
+              env:
+                - name: TS_AUTHKEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: tailscale-auth-secret
+                      key: TS_AUTHKEY
+                - name: TS_HOSTNAME
+                  value: "k8s-ingress"
+                - name: TS_ACCEPT_DNS
+                  value: "false"
+              securityContext:
+                privileged: true
+                capabilities:
+                  add: ["NET_ADMIN"]
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: ingress-nginx
@@ -43,32 +45,3 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
-patches:
-- patch: |-
-    - op: add
-      path: /spec/template/spec/containers/-
-      value:
-        name: tailscale
-        image: tailscale/tailscale:latest # Use a specific version tag in production
-        env:
-        - name: TS_AUTHKEY
-          valueFrom:
-            secretKeyRef:
-              name: tailscale-auth-secret
-              key: TS_AUTHKEY
-        # You can customize the advertised hostname here
-        - name: TS_HOSTNAME
-          value: "k8s-ingress"
-        # Accept Tailscale DNS settings but don't override the pod's /etc/resolv.conf
-        - name: TS_ACCEPT_DNS
-          value: "false"
-        securityContext:
-          privileged: true
-          capabilities:
-            add: ["NET_ADMIN"]
-  target:
-    group: apps
-    version: v1
-    kind: Deployment
-    name: ingress-nginx-controller # The name of your deployment
-    namespace: ingress-nginx
