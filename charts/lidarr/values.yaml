@@ -1,0 +1,8 @@
+image:
+  repository: "lscr.io/linuxserver/lidarr"
+  tag: "2.14.5.4836-LS6"
+
+persistence:
+  config:
+    enabeld: true
+    existingClaim: "nfs-media-pv"

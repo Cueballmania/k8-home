@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: lidarr
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+spec:
+  project: default
+  sources:
+  - repoURL: https://k8s-home-lab.github.io/helm-charts/
+    targetRevision: "15.1.1"
+    chart: lidarr
+    helm:
+      valueFiles:
+      -  $values/charts/lidarr/values.yaml
+  - repoURL: 'http://192.168.1.69:3333/babeln/k8-home.git'
+    targetRevision: HEAD
+    ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: media
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

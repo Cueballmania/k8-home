@@ -1,0 +1,8 @@
+image:
+  repository: "lscr.io/linuxserver/radarr"
+  tag: "5.27.5.10198-ls285"
+
+persistence:
+  config:
+    enabeld: true
+    existingClaim: "nfs-media-pv"
