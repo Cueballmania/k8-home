@@ -3,7 +3,8 @@ image:
   tag: "4.5.3-ls233"
 
 env:
-  HOST_WHITELIST_ENTRIES: "10.100.98.54"
+  HOST_WHITELIST_ENTRIES: "10.100.98.54, localhost, 192.168.1.55,
+  sabnzbd.abelnhome.com"
 
 persistence:
   shared:
