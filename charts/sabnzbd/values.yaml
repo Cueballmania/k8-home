@@ -3,7 +3,7 @@ image:
   tag: "4.5.3-ls233"
 
 env:
-  HOST_WHITELIST_ENTRIES: "*"
+  HOST_WHITELIST_ENTRIES: "10.100.98.54"
 
 persistence:
   shared:
