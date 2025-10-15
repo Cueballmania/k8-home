@@ -3,6 +3,9 @@ image:
   tag: "4.0.15"
 
 persistence:
-  config:
+  shared:
     enabled: true
     existingClaim: "media-pvc"
+  config:
+    enabled: true
+    storageClass: "longhorn"
