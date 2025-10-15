@@ -3,6 +3,9 @@ image:
   tag: "5.27.5.10198-ls285"
 
 persistence:
-  config:
+  shared:
     enabled: true
     existingClaim: "media-pvc"
+  config:
+    enabled: true
+    storageClass: "longhorn"
